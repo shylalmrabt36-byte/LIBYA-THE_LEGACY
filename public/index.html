@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="رحلة في تاريخ ليبيا ومدنها وشخصياتها.">
+  <title>LIBYA — THE LEGACY | إرث ليبيا</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home">
+      <span class="brand-mark">L<span>+</span></span>
+      <span class="brand-name">LIBYA <b>— THE LEGACY</b></span>
+    </a>
+    <nav aria-label="القائمة الرئيسية">
+      <a href="#home">الرئيسية</a>
+      <a href="#cities">المدن والمعالم</a>
+      <a href="#rulers">الحكام</a>
+      <a href="#figures">الشخصيات</a>
+      <a href="#contact">تواصل معنا</a>
+      <button class="nav-login" id="loginOpen" type="button">دخول الأعضاء ↗</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div>
+        <span class="section-kicker">DISCOVER THE LIBYAN HERITAGE</span>
+        <h1>ليبيا...<br><span>إرثٌ لا يُنسى</span></h1>
+        <p>رحلة عبر تاريخ ليبيا العريق؛ من المدن القديمة وآثار الحضارات، إلى الشخصيات التي صنعت محطات مهمة في تاريخ البلاد.</p>
+        <div style="margin-top:28px;display:flex;gap:14px;flex-wrap:wrap">
+          <a class="btn-primary" href="#cities">اكتشف المدن</a>
+          <a class="btn-ghost" href="#rulers">تعرّف على الحكام</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cities">
+      <div class="section-head">
+        <div><span class="section-kicker">01 / LIBYAN CITIES</span><h2>مدن ومعالم من ليبيا</h2></div>
+        <input class="search-input" id="citySearch" type="search" placeholder="ابحث عن مدينة أو منطقة..." aria-label="ابحث عن مدينة">
+      </div>
+      <div class="cards-grid" id="citiesGrid"></div>
+    </section>
+
+    <section class="section" id="rulers" style="background:#0b0c11">
+      <div class="section-head"><div><span class="section-kicker">02 / RULERS OF LIBYA</span><h2>حكام ومحطات سياسية</h2></div></div>
+      <div class="cards-grid" id="rulersGrid"></div>
+    </section>
+
+    <section class="section" id="figures">
+      <div class="section-head"><div><span class="section-kicker">03 / HISTORICAL FIGURES</span><h2>شخصيات تاريخية</h2></div></div>
+      <div class="cards-grid" id="figuresGrid"></div>
+    </section>
+
+    <section class="section" id="contact" style="background:#0b0c11">
+      <div class="contact-layout">
+        <div>
+          <span class="section-kicker">04 / CONTRIBUTE</span>
+          <h2>ساهم في إثراء المحتوى</h2>
+          <p class="muted">هل لديك معلومة تاريخية أو تصحيح أو اقتراح؟ أرسل رسالتك لفريق الموقع.</p>
+        </div>
+        <form id="contactForm" class="contact-form">
+          <label>الاسم<input name="name" maxlength="80" required></label>
+          <label>البريد الإلكتروني<input name="email" type="email" maxlength="160" required></label>
+          <label>الرسالة<textarea name="message" maxlength="2000" required rows="4"></textarea></label>
+          <button class="btn-primary" type="submit">إرسال الرسالة</button>
+          <p class="status" id="contactStatus" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>© 2026 LIBYA — THE LEGACY</span><span>توثيق التاريخ الليبي للأجيال القادمة</span></footer>
+
+  <div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box">
+      <button class="modal-close" data-close aria-label="إغلاق">×</button>
+      <span class="section-kicker" id="detailTag"></span>
+      <h2 id="detailTitle"></h2>
+      <img class="detail-img" id="detailImg" alt="">
+      <p class="card-meta" id="detailMeta"></p>
+      <p id="detailBody"></p>
+    </div>
+  </div>
+
+  <div class="modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box">
+      <button class="modal-close" data-close aria-label="إغلاق">×</button>
+      <h2 id="authTitle">تسجيل الدخول</h2>
+      <form id="authForm" class="contact-form">
+        <label>البريد الإلكتروني<input type="email" name="email" maxlength="160" required></label>
+        <label>كلمة المرور<input type="password" name="password" minlength="12" required></label>
+        <button class="btn-primary" id="authSubmit" type="submit">دخول</button>
+        <p class="status" id="authStatus" aria-live="polite"></p>
+      </form>
+      <button id="switchAuth" class="card-btn" type="button" style="margin-top:12px">إنشاء حساب جديد</button>
+    </div>
+  </div>
+
+  <div class="modal" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box">
+      <button class="modal-close" data-close aria-label="إغلاق">×</button>
+      <span class="section-kicker">ADMIN DASHBOARD</span>
+      <h2 id="adminTitle">لوحة تحكم المدير</h2>
+      <p class="muted">رسائل الزوار الواردة</p>
+      <p class="status" id="adminStatus" aria-live="polite"></p>
+      <div id="adminMessages">جارٍ التحميل...</div>
+      <button class="btn-ghost" id="logoutBtn" type="button" style="margin-top:16px">تسجيل الخروج</button>
+    </div>
+  </div>
+
+  <script src="/data.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
